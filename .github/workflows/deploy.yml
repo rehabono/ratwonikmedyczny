@@ -1,0 +1,79 @@
+name: Deploy
+
+# Wdrożenie po zielonym CI na main. Sekrety serwera: RM_VPS_HOST, RM_VPS_USER, RM_VPS_PORT, RM_VPS_SSH_KEY, RM_VPS_KNOWN_HOSTS.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: rm-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch' || (
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_repository.full_name == github.repository
+      ) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Brak konfiguracji serwera?
+        id: cfg
+        env:
+          HOST: ${{ secrets.RM_VPS_HOST }}
+        run: |
+          if [ -z "$HOST" ]; then
+            echo "::notice title=Wdrożenie pominięte::Brak sekretu RM_VPS_HOST (patrz deployment/README.md)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.skip != 'true'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Paczka
+        if: steps.cfg.outputs.skip != 'true'
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          printf '{"commit":"%s","builtAt":"%s"}\n' "$SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > release.json
+          tar --exclude=./.git --exclude=./node_modules --exclude=./.next -czf /tmp/rm-release.tar.gz .
+      - name: SSH
+        if: steps.cfg.outputs.skip != 'true'
+        env:
+          KEY: ${{ secrets.RM_VPS_SSH_KEY }}
+          KNOWN: ${{ secrets.RM_VPS_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/rm && chmod 600 ~/.ssh/rm
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts && chmod 600 ~/.ssh/known_hosts
+      - name: Wysyłka i wdrożenie
+        if: steps.cfg.outputs.skip != 'true'
+        env:
+          HOST: ${{ secrets.RM_VPS_HOST }}
+          USER_: ${{ secrets.RM_VPS_USER }}
+          PORT: ${{ secrets.RM_VPS_PORT }}
+        run: |
+          P="${PORT:-22}"
+          scp -o StrictHostKeyChecking=yes -P "$P" -i ~/.ssh/rm /tmp/rm-release.tar.gz "$USER_@$HOST:/home/$USER_/rm-release.tar.gz"
+          ssh -o StrictHostKeyChecking=yes -p "$P" -i ~/.ssh/rm "$USER_@$HOST" 'sudo /usr/local/sbin/rm-deploy'
+      - name: Sprawdzenie strony
+        if: steps.cfg.outputs.skip != 'true'
+        env:
+          URL: ${{ vars.RM_PUBLIC_URL || 'https://nowy.ratownikmedyczny.eu' }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          for i in $(seq 1 36); do
+            c=$(curl -fsS --max-time 10 "$URL/api/health/ready" | jq -r '.commit // ""' || true)
+            [ "$c" = "$SHA" ] && { echo "Strona działa, wersja $SHA"; exit 0; }
+            sleep 5
+          done
+          echo "Strona nie odpowiada nową wersją" >&2; exit 1

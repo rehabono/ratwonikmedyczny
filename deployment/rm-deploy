@@ -1,0 +1,19 @@
+#!/bin/sh
+# Wdrożenie ratownikmedyczny.eu na serwerze. Instaluje root jako /usr/local/sbin/rm-deploy
+# (patrz deployment/README.md). Konto wdrożeniowe uruchamia go przez sudo, bez argumentów.
+set -eu
+REL=/home/${SUDO_USER:-deploy}/rm-release.tar.gz
+DIR=/opt/ratownikmedyczny
+test -f "$REL"
+test -f "$DIR/.env"
+mkdir -p /var/backups/ratownikmedyczny
+docker network inspect rm_edge >/dev/null 2>&1 || docker network create rm_edge
+NEW=$(mktemp -d)
+tar -xzf "$REL" -C "$NEW"
+cp "$DIR/.env" "$NEW/.env"
+# Podmiana kodu: zachowujemy tylko .env, reszta pochodzi z paczki.
+find "$DIR" -mindepth 1 -maxdepth 1 ! -name .env -exec rm -rf {} +
+cp -a "$NEW/." "$DIR/"
+rm -rf "$NEW" "$REL"
+cd "$DIR"
+docker compose -f compose.production.yaml up -d --build --remove-orphans
