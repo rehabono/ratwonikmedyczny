@@ -1,8 +1,7 @@
 // Dane właściciela serwisu do regulaminu i polityki prywatności.
-// UZUPEŁNIĆ przed publikacją pod docelowym adresem (nazwa firmy, adres, NIP).
 export const OPERATOR = {
-  nazwa: "[nazwa właściciela serwisu]",
-  adres: "[adres]",
-  nip: "[NIP]",
+  nazwa: "Pnomed",
+  adres: "Żary 32, 32-065 Żary",
+  nip: "6282112539",
   email: "kontakt@ratownikmedyczny.eu",
 };
