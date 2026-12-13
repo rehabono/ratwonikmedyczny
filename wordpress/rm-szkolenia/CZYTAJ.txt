@@ -1,0 +1,22 @@
+RM Szkolenia – motyw WordPress dla RatownikMedyczny.EU
+
+Instalacja
+1. Wygląd > Motywy > Dodaj nowy > Wyślij motyw na serwer > wybierz rm-szkolenia.zip.
+2. Najpierw podgląd (Podgląd na żywo), włączenie dopiero po akceptacji.
+3. Ustawienia > Czytanie: strona główna może zostać „Najnowsze wpisy” – motyw i tak pokazuje własną stronę główną.
+
+Ustawienia
+Wygląd > Dostosuj > RatownikMedyczny.EU:
+- linki do pierwszapomoc.net (strefa prowadzących, strefa kursanta), idPlaner (Google Play, dla firm), medyczny.net,
+- linki narzędzi „Na dyżurze” (asystent, leki, kalkulatory, checklisty),
+- wartości startowe kalkulatora zarobku,
+- e-mail, na który przychodzą zgłoszenia.
+Logo: Wygląd > Dostosuj > Tożsamość witryny.
+Menu: Wygląd > Menu (miejsca „Menu główne” i „Menu w stopce”).
+
+Treści
+- Historie (nowe menu w panelu): historie ratowników-instruktorów, z polami: kim jest, miasto, cytat.
+- Zgłoszenia (nowe menu w panelu): wszystko, co przyjdzie z formularza. Kopia idzie też na e-mail.
+- Szablon strony „Zostań instruktorem”: podstrona pod reklamy (Strony > Dodaj > Szablon).
+
+Pogoda pochodzi z Open-Meteo (bez klucza), fonty są na serwerze (bez Google Fonts).
