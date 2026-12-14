@@ -7,10 +7,10 @@
 			<div>
 				<p class="kicker">Dla ratowników</p>
 				<h2 id="instruktor-h">Zostań instruktorem pierwszej pomocy</h2>
-				<p class="lead">Mniej godzin na dyżurach nie musi oznaczać mniejszych pieniędzy. Twoja wiedza jest warta więcej niż stawka za godzinę w karetce. Każda firma musi wyznaczyć osoby do udzielania pierwszej pomocy, a szkoły, kierowcy i rodzice szukają kogoś, kto robił to naprawdę.</p>
+				<p class="lead">Mniej godzin na dyżurach nie musi oznaczać mniejszych pieniędzy. Każda firma musi wyznaczyć osoby do udzielania pierwszej pomocy, a szkoły, kierowcy i rodzice szukają kogoś, kto robił to naprawdę.</p>
 				<ol class="kroki">
 					<li><b>Wybierz, kogo chcesz szkolić</b><span>Firmy, szkoły, przedszkola, kierowców, kluby sportowe.</span></li>
-					<li><b>Poprowadź zajęcia po swojemu</b><span>Kursanci w trakcie rozwiązują quiz na telefonie, Ty widzisz wyniki na żywo.</span></li>
+					<li><b>Prowadź zajęcia na gotowych materiałach</b><span>Nie musisz niczego przygotowywać od zera. Masz skrypt i quiz, który kursanci rozwiązują na telefonie, a Ty widzisz wyniki na żywo.</span></li>
 					<li><b>Wydaj certyfikat z kodem QR</b><span>Każdy certyfikat można sprawdzić w sekundę. Wygląda profesjonalnie i chroni przed podróbkami.</span></li>
 					<li><b>Zostań z kursantami w kontakcie</b><span>Materiały, skrypt i powtórki zostają u nich w telefonie. Wracają do Ciebie przy następnym szkoleniu.</span></li>
 				</ol>
