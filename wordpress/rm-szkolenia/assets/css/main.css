@@ -92,7 +92,7 @@ header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bot
 /* manifest */
 .manifest{background:var(--surface);border-bottom:1px solid var(--line)}
 .manifest .wrap{padding-block:72px 64px}
-.manifest h1{font-family:var(--display);font-weight:900;font-size:clamp(3.2rem,9vw,7.5rem);line-height:.92;color:var(--navy);letter-spacing:-.005em}
+.manifest h1{font-family:var(--display);font-weight:900;font-size:clamp(2.8rem,6.6vw,5.8rem);line-height:.92;max-width:14em;color:var(--navy);letter-spacing:-.005em}
 .manifest .lead{font-size:1.25rem;margin-top:22px;color:var(--muted)}
 .drogi{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:44px}
 @media (max-width:860px){.drogi{grid-template-columns:1fr}}

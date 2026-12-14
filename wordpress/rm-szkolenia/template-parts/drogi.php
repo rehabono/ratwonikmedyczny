@@ -3,7 +3,7 @@
 ?>
 <section class="manifest" aria-labelledby="manifest-h">
 	<div class="wrap">
-		<h1 id="manifest-h">Twoja wiedza jest warta <br>więcej niż stawka za dyżur.</h1>
+		<h1 id="manifest-h">Twoja wiedza jest warta więcej niż stawka za dyżur.</h1>
 		<p class="lead">Ucz pierwszej pomocy na gotowych materiałach i zarabiaj poza karetką. Dyżury i szkolenia trzymaj w jednym kalendarzu.</p>
 		<div class="drogi">
 			<a class="droga czerwona" href="#instruktor">
