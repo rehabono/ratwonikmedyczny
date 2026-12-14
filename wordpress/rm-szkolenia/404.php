@@ -2,7 +2,7 @@
 get_header();
 ?>
 <main>
-	<section class="board b404">
+	<section class="b404">
 		<div class="wrap">
 			<div>
 				<p class="lbl">Błąd 404</p>

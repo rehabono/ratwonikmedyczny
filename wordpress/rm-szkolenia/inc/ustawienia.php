@@ -15,7 +15,6 @@ function rm_domyslne() {
 		'idp_play_url'      => 'https://idplaner.pl/',
 		'idp_firmy_url'     => 'https://idplaner.pl/',
 		'medyczny_url'      => 'https://medyczny.net/',
-		'miasto'            => 'Warszawa',
 		'kalk_szkolenia'    => 4,
 		'kalk_osoby'        => 10,
 		'kalk_cena'         => 120,
@@ -51,7 +50,6 @@ add_action( 'customize_register', function ( $wp_customize ) {
 			'medyczny_url'      => array( 'medyczny.net', 'url' ),
 		) ),
 		'rm_dyzur' => array( 'Na dyżurze', array(
-			'miasto'           => array( 'Domyślne miasto pogody', 'text' ),
 			'link_asystent'    => array( 'Link: Asystent kliniczny', 'url' ),
 			'link_leki'        => array( 'Link: Leki i dawkowanie', 'url' ),
 			'link_kalkulatory' => array( 'Link: Kalkulatory', 'url' ),

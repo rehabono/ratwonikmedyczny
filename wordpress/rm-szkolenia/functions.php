@@ -32,7 +32,6 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'rm-main', $uri . '/assets/css/main.css', array( 'rm-fonts' ), RM_VER );
 	wp_enqueue_script( 'rm-main', $uri . '/assets/js/main.js', array(), RM_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	wp_localize_script( 'rm-main', 'RM', array(
-		'miasto'     => rm_opt( 'miasto' ),
 		'stawkaDyz'  => (float) rm_opt( 'kalk_stawka_dyzur' ),
 	) );
 } );

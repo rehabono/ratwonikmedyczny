@@ -1,8 +1,7 @@
-/* RM Szkolenia: zegar, pogoda z odzieżą, kalkulator zarobku, menu. */
+/* RM Szkolenia: test tempa uciśnięć, kalkulator zarobku, menu. */
 (function () {
 	'use strict';
 	var $ = function (s, r) { return (r || document).querySelector(s); };
-	var cfg = window.RM || {};
 
 	/* Menu na telefonie */
 	var burger = $('.burger'), menu = $('#menu-glowne');
@@ -17,103 +16,98 @@
 		});
 	}
 
-	/* Zegar */
-	var hh = $('[data-rm="hh"]');
-	if (hh) {
-		var mm = $('[data-rm="mm"]'), ss = $('[data-rm="ss"]'), dt = $('[data-rm="data"]');
-		var p = function (n) { return String(n).padStart(2, '0'); };
-		var tick = function () {
-			var d = new Date();
-			hh.textContent = p(d.getHours()); mm.textContent = p(d.getMinutes()); ss.textContent = p(d.getSeconds());
-			dt.textContent = d.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-		};
-		tick(); setInterval(tick, 1000);
-	}
+	/* Test tempa uciśnięć (RKO): 100–120 na minutę */
+	var rko = $('[data-rko]');
+	if (rko) {
+		var btn = $('[data-rko="btn"]', rko), cv = $('[data-rko="ekg"]', rko), ctx = cv.getContext('2d');
+		var elTempo = $('[data-rko="tempo"]', rko), elStan = $('[data-rko="stan"]', rko);
+		var elLicz = $('[data-rko="licznik"]', rko), elIle = $('[data-rko="ile"]', rko);
+		var CEL = 30, ruch = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var klik = [], ile = 0, demo = true, demoNast = 0, koniecT = 0;
+		var W = 0, H = 0, buf = [], skok = 0;
 
-	/* Pogoda (Open-Meteo, bez klucza) */
-	var box = $('[data-rm-pogoda]');
-	if (box) {
-		var MIASTA = {
-			'Białystok': [53.13, 23.16], 'Bydgoszcz': [53.12, 18.01], 'Gdańsk': [54.35, 18.65], 'Gorzów Wielkopolski': [52.73, 15.24],
-			'Katowice': [50.26, 19.02], 'Kielce': [50.87, 20.63], 'Kraków': [50.06, 19.94], 'Lublin': [51.25, 22.57],
-			'Łódź': [51.76, 19.46], 'Olsztyn': [53.78, 20.49], 'Opole': [50.68, 17.93], 'Poznań': [52.41, 16.93],
-			'Rzeszów': [50.04, 22.0], 'Szczecin': [53.43, 14.55], 'Toruń': [53.01, 18.6], 'Warszawa': [52.23, 21.01],
-			'Wrocław': [51.11, 17.04], 'Zielona Góra': [51.94, 15.51], 'Żary': [51.64, 15.14]
+		var rozmiar = function () {
+			var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+			W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+			cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+			var stary = buf.slice(-W);
+			buf = new Array(Math.max(0, W - stary.length)).fill(0).concat(stary);
+			if (!ruch) rysuj();
 		};
-		var KODY = {
-			0: 'Bezchmurnie', 1: 'Prawie bezchmurnie', 2: 'Częściowe zachmurzenie', 3: 'Pochmurno', 45: 'Mgła', 48: 'Mgła ze szronem',
-			51: 'Lekka mżawka', 53: 'Mżawka', 55: 'Gęsta mżawka', 56: 'Marznąca mżawka', 57: 'Marznąca mżawka',
-			61: 'Lekki deszcz', 63: 'Deszcz', 65: 'Ulewa', 66: 'Marznący deszcz', 67: 'Marznący deszcz',
-			71: 'Lekki śnieg', 73: 'Śnieg', 75: 'Intensywny śnieg', 77: 'Śnieg ziarnisty',
-			80: 'Przelotny deszcz', 81: 'Przelotne opady', 82: 'Gwałtowne opady', 85: 'Przelotny śnieg', 86: 'Śnieżyca',
-			95: 'Burza', 96: 'Burza z gradem', 99: 'Burza z gradem'
+		var zespol = [0, -0.08, 0.05, -0.15, 1, -0.35, 0.08, 0.12, 0.16, 0.12, 0.06, 0];
+		var bicie = function () { skok = zespol.length; };
+		var rysuj = function () {
+			var y = 0;
+			if (skok > 0) { y = zespol[zespol.length - skok]; skok--; }
+			buf.push(y); buf.shift();
+			if (buf.length < 2) return;
+			ctx.clearRect(0, 0, W, H);
+			ctx.strokeStyle = 'rgba(169,182,214,.12)'; ctx.lineWidth = 1;
+			for (var gx = 0; gx < W; gx += 20) { ctx.beginPath(); ctx.moveTo(gx + 0.5, 0); ctx.lineTo(gx + 0.5, H); ctx.stroke(); }
+			for (var gy = 0; gy < H; gy += 20) { ctx.beginPath(); ctx.moveTo(0, gy + 0.5); ctx.lineTo(W, gy + 0.5); ctx.stroke(); }
+			var stan = rko.getAttribute('data-stan');
+			ctx.strokeStyle = stan === 'ok' ? '#4ADE80' : (stan ? '#FFCC00' : '#FF3B2F');
+			ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.beginPath();
+			var baza = H * 0.68, amp = H * 0.55;
+			for (var x = 0; x < W; x++) { var yy = baza - buf[x] * amp; if (x) ctx.lineTo(x, yy); else ctx.moveTo(x, yy); }
+			ctx.stroke();
+			ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.arc(W - 2, baza - buf[W - 1] * amp, 3.5, 0, 6.3); ctx.fill();
 		};
-		var sel = $('[data-rm="miasto"]', box), nota = $('[data-rm="nota"]', box);
-		var zapisane = null;
-		try { zapisane = localStorage.getItem('rm_miasto'); } catch (e) {}
-		var start = zapisane && MIASTA[zapisane] ? zapisane : (MIASTA[cfg.miasto] ? cfg.miasto : 'Warszawa');
-		sel.innerHTML = '';
-		Object.keys(MIASTA).forEach(function (m) {
-			var o = document.createElement('option'); o.value = m; o.textContent = m; if (m === start) o.selected = true; sel.appendChild(o);
+		var stan = function (t) {
+			if (!t) { rko.removeAttribute('data-stan'); return; }
+			var s = t < 100 ? 'wolno' : (t > 120 ? 'szybko' : 'ok');
+			rko.setAttribute('data-stan', s);
+			elStan.textContent = s === 'ok' ? 'Idealnie, trzymaj to tempo' : (s === 'wolno' ? 'Za wolno, przyspiesz' : 'Za szybko, zwolnij');
+		};
+		var tempo = function () {
+			if (klik.length < 3) return 0;
+			var o = klik.slice(-6), suma = 0;
+			for (var i = 1; i < o.length; i++) suma += o[i] - o[i - 1];
+			return Math.round(60000 / (suma / (o.length - 1)));
+		};
+		var reset = function () {
+			klik = []; ile = 0; demo = true; koniecT = 0;
+			elTempo.textContent = '110'; elLicz.style.width = '0'; elIle.textContent = '0 z ' + CEL + ' uciśnięć';
+			elStan.textContent = 'Klikaj w przycisk w rytmie uciśnięć'; stan(0);
+			btn.querySelector('.rko-btn-in').textContent = 'Uciskaj';
+			if (ruch) btn.classList.add('demo');
+		};
+		var ucisk = function () {
+			var t = performance.now();
+			if (koniecT) { reset(); return; }
+			if (demo) { demo = false; btn.classList.remove('demo'); }
+			if (klik.length && t - klik[klik.length - 1] > 2500) klik = [];
+			klik.push(t); ile++;
+			bicie();
+			if (!ruch) { for (var k = 0; k < 14; k++) rysuj(); }
+			btn.classList.add('wcisk'); setTimeout(function () { btn.classList.remove('wcisk'); }, 90);
+			var tt = tempo();
+			if (tt) { elTempo.textContent = tt; stan(tt); } else { elTempo.textContent = '…'; elStan.textContent = 'Jeszcze kilka uciśnięć'; }
+			elLicz.style.width = Math.min(100, ile / CEL * 100) + '%';
+			elIle.textContent = Math.min(ile, CEL) + ' z ' + CEL + ' uciśnięć';
+			if (ile >= CEL) {
+				koniecT = t;
+				var ok = tt >= 100 && tt <= 120;
+				elStan.textContent = ok ? 'Brawo! 30 uciśnięć w dobrym tempie. Teraz 2 oddechy.' : 'Koniec serii. Tempo ' + tt + '/min, celuj w 100–120.';
+				btn.querySelector('.rko-btn-in').textContent = 'Jeszcze raz';
+			}
+		};
+		btn.addEventListener('pointerdown', function (e) { if (e.button === 0) { e.preventDefault(); ucisk(); } });
+		btn.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) ucisk(); } });
+		document.addEventListener('keydown', function (e) {
+			if (e.key !== ' ' || e.repeat || e.target !== document.body) return;
+			var r = rko.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+			e.preventDefault(); ucisk();
 		});
-		var gpsOpt = null;
-
-		var odziez = function (t, kod, wiatr) {
-			var mokro = (kod >= 51 && kod <= 67) || (kod >= 80 && kod <= 82) || kod >= 95;
-			var snieg = (kod >= 71 && kod <= 77) || kod === 85 || kod === 86;
-			var l;
-			if (t <= 0) l = ['Koszulka termoaktywna', 'Polar', 'Kurtka zimowa', 'Spodnie ocieplane', 'Rękawiczki', 'Czapka'];
-			else if (t < 8) l = ['Koszulka', 'Polar', 'Kurtka softshell', 'Spodnie'];
-			else if (t < 15) l = ['Koszulka', 'Bluza softshell', 'Spodnie'];
-			else if (t < 24) l = ['Koszulka', 'Spodnie lekkie'];
-			else l = ['Koszulka oddychająca', 'Spodnie lekkie', 'Woda na zmianę'];
-			if (mokro && l.indexOf('Kurtka zimowa') < 0) l.push('Kurtka przeciwdeszczowa');
-			if (snieg) l.push('Buty z dobrą podeszwą');
-			if (wiatr >= 35 && t < 15) l.push('Coś na uszy');
-			return l;
+		rozmiar(); window.addEventListener('resize', function () { rozmiar(); if (ruch) rysuj(); });
+		reset();
+		var ostatni = 0;
+		var petla = function (t) {
+			if (demo && ruch && t >= demoNast) { bicie(); demoNast = t + 545; }
+			if (t - ostatni >= 16) { rysuj(); rysuj(); ostatni = t; }
+			requestAnimationFrame(petla);
 		};
-		var pokaz = function (d) {
-			var c = d.current, t = Math.round(c.temperature_2m), o = Math.round(c.apparent_temperature);
-			var minus = function (n) { return String(n).replace('-', '−'); };
-			$('[data-rm="temp"]', box).textContent = minus(t) + '°';
-			$('[data-rm="opis"]', box).textContent = KODY[c.weather_code] || 'Pogoda';
-			$('[data-rm="opis2"]', box).textContent = 'Odczuwalna ' + minus(o) + '°, wiatr ' + Math.round(c.wind_speed_10m) + ' km/h';
-			$('[data-rm="odziez"]', box).innerHTML = odziez(o, c.weather_code, c.wind_speed_10m).map(function (x) {
-				var li = document.createElement('li'); li.textContent = x; return li.outerHTML;
-			}).join('');
-		};
-		var pobierz = function (lat, lon) {
-			var klucz = 'rm_wx_' + lat.toFixed(2) + '_' + lon.toFixed(2);
-			try {
-				var c = JSON.parse(sessionStorage.getItem(klucz) || 'null');
-				if (c && Date.now() - c.t < 15 * 60 * 1000) { pokaz(c.d); return; }
-			} catch (e) {}
-			var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
-				'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto';
-			fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-				pokaz(d); nota.textContent = '';
-				try { sessionStorage.setItem(klucz, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
-			}).catch(function () {
-				$('[data-rm="opis"]', box).textContent = 'Pogoda chwilowo niedostępna';
-				$('[data-rm="opis2"]', box).textContent = 'Spróbuj za chwilę.';
-			});
-		};
-		sel.addEventListener('change', function () {
-			if (sel.value === '__gps') return;
-			try { localStorage.setItem('rm_miasto', sel.value); } catch (e) {}
-			var k = MIASTA[sel.value]; pobierz(k[0], k[1]);
-		});
-		var gps = $('[data-rm="gps"]', box);
-		if (!('geolocation' in navigator)) gps.hidden = true;
-		gps.addEventListener('click', function () {
-			nota.textContent = 'Pytam telefon o lokalizację…';
-			navigator.geolocation.getCurrentPosition(function (pos) {
-				if (!gpsOpt) { gpsOpt = document.createElement('option'); gpsOpt.value = '__gps'; gpsOpt.textContent = 'Moja lokalizacja'; sel.insertBefore(gpsOpt, sel.firstChild); }
-				sel.value = '__gps'; nota.textContent = '';
-				pobierz(Math.round(pos.coords.latitude * 100) / 100, Math.round(pos.coords.longitude * 100) / 100);
-			}, function () { nota.textContent = 'Bez zgody na lokalizację pokazuję wybrane miasto.'; }, { maximumAge: 600000, timeout: 10000 });
-		});
-		var k0 = MIASTA[start]; pobierz(k0[0], k0[1]);
+		if (ruch) requestAnimationFrame(petla); else { bicie(); for (var i = 0; i < 40; i++) rysuj(); }
 	}
 
 	/* Kalkulator zarobku */

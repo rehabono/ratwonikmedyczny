@@ -6,7 +6,7 @@ get_header();
 ?>
 <main class="glowna">
 	<?php
-	foreach ( array( 'tablica', 'drogi', 'instruktor', 'zarobek', 'planer', 'historie', 'dyzur', 'wpisy', 'zgloszenie' ) as $czesc ) {
+	foreach ( array( 'hero', 'drogi', 'instruktor', 'zarobek', 'planer', 'historie', 'dyzur', 'wpisy', 'zgloszenie' ) as $czesc ) {
 		get_template_part( 'template-parts/' . $czesc );
 	}
 	?>
