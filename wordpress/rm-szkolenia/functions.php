@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RM_VER', '1.0.0' );
+define( 'RMSZ_VER', '1.0.0' );
 
 require get_template_directory() . '/inc/ustawienia.php';
 require get_template_directory() . '/inc/historie.php';
@@ -28,11 +28,11 @@ add_action( 'after_setup_theme', function () {
 
 add_action( 'wp_enqueue_scripts', function () {
 	$uri = get_template_directory_uri();
-	wp_enqueue_style( 'rm-fonts', $uri . '/assets/css/fonts.css', array(), RM_VER );
-	wp_enqueue_style( 'rm-main', $uri . '/assets/css/main.css', array( 'rm-fonts' ), RM_VER );
-	wp_enqueue_script( 'rm-main', $uri . '/assets/js/main.js', array(), RM_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
-	wp_localize_script( 'rm-main', 'RM', array(
-		'stawkaDyz'  => (float) rm_opt( 'kalk_stawka_dyzur' ),
+	wp_enqueue_style( 'rm-fonts', $uri . '/assets/css/fonts.css', array(), RMSZ_VER );
+	wp_enqueue_style( 'rm-main', $uri . '/assets/css/main.css', array( 'rm-fonts' ), RMSZ_VER );
+	wp_enqueue_script( 'rm-main', $uri . '/assets/js/main.js', array(), RMSZ_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	wp_localize_script( 'rm-main', 'RMSZ', array(
+		'stawkaDyz'  => (float) rmsz_opt( 'kalk_stawka_dyzur' ),
 	) );
 } );
 
@@ -46,7 +46,7 @@ add_action( 'wp_head', function () {
 }, 1 );
 
 /** Domyślne menu, dopóki właściciel nie ustawi własnego w Wygląd > Menu. */
-function rm_menu_domyslne() {
+function rmsz_menu_domyslne() {
 	$home  = home_url( '/' );
 	$items = array(
 		$home . '#instruktor' => 'Zostań instruktorem',
@@ -63,7 +63,7 @@ function rm_menu_domyslne() {
 }
 
 /** Ikony SVG (stroke). */
-function rm_ikona( $nazwa ) {
+function rmsz_ikona( $nazwa ) {
 	$p = array(
 		'czat'     => '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
 		'lek'      => '<rect x="3" y="9" width="18" height="7" rx="3.5"/><path d="M12 9v7"/>',

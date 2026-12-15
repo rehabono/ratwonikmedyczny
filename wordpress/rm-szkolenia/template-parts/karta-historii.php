@@ -1,8 +1,8 @@
 <?php
 /** Karta jednej historii (w pętli). */
-$cytat = get_post_meta( get_the_ID(), 'rm_cytat', true );
-$rola  = get_post_meta( get_the_ID(), 'rm_rola', true );
-$mst   = get_post_meta( get_the_ID(), 'rm_miasto', true );
+$cytat = get_post_meta( get_the_ID(), 'rmsz_cytat', true );
+$rola  = get_post_meta( get_the_ID(), 'rmsz_rola', true );
+$mst   = get_post_meta( get_the_ID(), 'rmsz_miasto', true );
 ?>
 <article class="hist">
 	<a href="<?php the_permalink(); ?>">

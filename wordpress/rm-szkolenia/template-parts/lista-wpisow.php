@@ -3,7 +3,7 @@
 ?>
 <div class="wrap sec">
 	<?php if ( have_posts() ) : ?>
-		<?php if ( 'rm_historia' === get_post_type() ) : ?>
+		<?php if ( 'rmsz_historia' === get_post_type() ) : ?>
 			<div class="hist-grid">
 				<?php
 				while ( have_posts() ) :

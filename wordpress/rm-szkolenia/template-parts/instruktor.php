@@ -15,8 +15,8 @@
 					<li><b>Zostań z kursantami w kontakcie</b><span>Materiały, skrypt i powtórki zostają u nich w telefonie. Wracają do Ciebie przy następnym szkoleniu.</span></li>
 				</ol>
 				<div class="acts">
-					<a class="btn red" href="<?php echo esc_url( rm_opt( 'pa_prowadzacy_url' ) ); ?>">Wejdź do strefy prowadzących</a>
-					<a class="btn" href="<?php echo esc_url( rm_opt( 'pa_kursant_url' ) ); ?>">Zobacz, co widzi kursant</a>
+					<a class="btn red" href="<?php echo esc_url( rmsz_opt( 'pa_prowadzacy_url' ) ); ?>">Wejdź do strefy prowadzących</a>
+					<a class="btn" href="<?php echo esc_url( rmsz_opt( 'pa_kursant_url' ) ); ?>">Zobacz, co widzi kursant</a>
 				</div>
 			</div>
 			<div class="cert-wrap" aria-hidden="true">
@@ -41,10 +41,10 @@
 		</div>
 
 		<ul class="cechy">
-			<li><?php echo rm_ikona( 'quiz' ); // phpcs:ignore ?><b>Quiz na zajęciach</b><span>Kursanci dołączają kodem od prowadzącego.</span></li>
-			<li><?php echo rm_ikona( 'qr' ); // phpcs:ignore ?><b>Certyfikat z kodem QR</b><span>Do pobrania w każdej chwili, ze stroną weryfikacji.</span></li>
-			<li><?php echo rm_ikona( 'telefon' ); // phpcs:ignore ?><b>Bez haseł</b><span>Kursant loguje się samym e-mailem, dostaje link.</span></li>
-			<li><?php echo rm_ikona( 'teczka' ); // phpcs:ignore ?><b>Materiały i powtórki</b><span>Skrypt i krótkie powtórki zostają po szkoleniu.</span></li>
+			<li><?php echo rmsz_ikona( 'quiz' ); // phpcs:ignore ?><b>Quiz na zajęciach</b><span>Kursanci dołączają kodem od prowadzącego.</span></li>
+			<li><?php echo rmsz_ikona( 'qr' ); // phpcs:ignore ?><b>Certyfikat z kodem QR</b><span>Do pobrania w każdej chwili, ze stroną weryfikacji.</span></li>
+			<li><?php echo rmsz_ikona( 'telefon' ); // phpcs:ignore ?><b>Bez haseł</b><span>Kursant loguje się samym e-mailem, dostaje link.</span></li>
+			<li><?php echo rmsz_ikona( 'teczka' ); // phpcs:ignore ?><b>Materiały i powtórki</b><span>Skrypt i krótkie powtórki zostają po szkoleniu.</span></li>
 		</ul>
 	</div>
 </section>

@@ -2,9 +2,9 @@
 get_header();
 while ( have_posts() ) :
 	the_post();
-	$hist = 'rm_historia' === get_post_type();
+	$hist = 'rmsz_historia' === get_post_type();
 	$opis = $hist
-		? implode( ' · ', array_filter( array( get_post_meta( get_the_ID(), 'rm_rola', true ), get_post_meta( get_the_ID(), 'rm_miasto', true ) ) ) )
+		? implode( ' · ', array_filter( array( get_post_meta( get_the_ID(), 'rmsz_rola', true ), get_post_meta( get_the_ID(), 'rmsz_miasto', true ) ) ) )
 		: get_the_date( 'j F Y' );
 	?>
 	<main>
@@ -13,8 +13,8 @@ while ( have_posts() ) :
 			<?php if ( has_post_thumbnail() ) : ?>
 				<figure class="okladka"><?php the_post_thumbnail( 'large' ); ?></figure>
 			<?php endif; ?>
-			<?php if ( $hist && get_post_meta( get_the_ID(), 'rm_cytat', true ) ) : ?>
-				<p class="quote">„<?php echo esc_html( get_post_meta( get_the_ID(), 'rm_cytat', true ) ); ?>”</p>
+			<?php if ( $hist && get_post_meta( get_the_ID(), 'rmsz_cytat', true ) ) : ?>
+				<p class="quote">„<?php echo esc_html( get_post_meta( get_the_ID(), 'rmsz_cytat', true ) ); ?>”</p>
 			<?php endif; ?>
 			<?php the_content(); ?>
 			<?php if ( $hist ) : ?>

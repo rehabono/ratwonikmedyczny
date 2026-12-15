@@ -1,7 +1,7 @@
 <?php
 /** Historie instruktorów. */
 $q = new WP_Query( array(
-	'post_type'      => 'rm_historia',
+	'post_type'      => 'rmsz_historia',
 	'posts_per_page' => 3,
 	'no_found_rows'  => true,
 ) );
@@ -14,7 +14,7 @@ $q = new WP_Query( array(
 				<p>Prawdziwe historie ludzi z karetek, którzy po dyżurach uczą innych ratować życie.</p>
 			</div>
 			<?php if ( $q->have_posts() ) : ?>
-				<a class="btn" href="<?php echo esc_url( get_post_type_archive_link( 'rm_historia' ) ); ?>">Wszystkie historie</a>
+				<a class="btn" href="<?php echo esc_url( get_post_type_archive_link( 'rmsz_historia' ) ); ?>">Wszystkie historie</a>
 			<?php endif; ?>
 		</div>
 		<?php if ( $q->have_posts() ) : ?>

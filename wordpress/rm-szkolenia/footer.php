@@ -14,9 +14,9 @@ $home = home_url( '/' );
 		<div>
 			<h2>Nasze projekty</h2>
 			<ul>
-				<li><a href="<?php echo esc_url( rm_opt( 'pa_url' ) ); ?>">pierwszapomoc.net</a></li>
-				<li><a href="<?php echo esc_url( rm_opt( 'idp_url' ) ); ?>">idPlaner</a></li>
-				<li><a href="<?php echo esc_url( rm_opt( 'medyczny_url' ) ); ?>">medyczny.net</a></li>
+				<li><a href="<?php echo esc_url( rmsz_opt( 'pa_url' ) ); ?>">pierwszapomoc.net</a></li>
+				<li><a href="<?php echo esc_url( rmsz_opt( 'idp_url' ) ); ?>">idPlaner</a></li>
+				<li><a href="<?php echo esc_url( rmsz_opt( 'medyczny_url' ) ); ?>">medyczny.net</a></li>
 			</ul>
 		</div>
 		<div>
@@ -25,14 +25,14 @@ $home = home_url( '/' );
 			if ( has_nav_menu( 'stopka' ) ) {
 				wp_nav_menu( array( 'theme_location' => 'stopka', 'container' => false, 'depth' => 1 ) );
 			} else {
-				rm_menu_domyslne();
+				rmsz_menu_domyslne();
 			}
 			?>
 		</div>
 		<div>
 			<h2>Kontakt</h2>
 			<ul>
-				<li><a href="mailto:<?php echo esc_attr( antispambot( rm_opt( 'kontakt_email' ) ) ); ?>"><?php echo esc_html( antispambot( rm_opt( 'kontakt_email' ) ) ); ?></a></li>
+				<li><a href="mailto:<?php echo esc_attr( antispambot( rmsz_opt( 'kontakt_email' ) ) ); ?>"><?php echo esc_html( antispambot( rmsz_opt( 'kontakt_email' ) ) ); ?></a></li>
 				<li><a href="<?php echo esc_url( $home . '#zgloszenie' ); ?>">Formularz zgłoszeniowy</a></li>
 				<?php if ( get_privacy_policy_url() ) : ?>
 					<li><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>">Polityka prywatności</a></li>

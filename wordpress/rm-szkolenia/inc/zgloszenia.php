@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function rm_zgloszenie_tematy() {
+function rmsz_zgloszenie_tematy() {
 	return array(
 		'instruktor' => 'Chcę prowadzić szkolenia pierwszej pomocy',
 		'historia'   => 'Szkolę już i chcę opowiedzieć swoją historię',
@@ -17,7 +17,7 @@ function rm_zgloszenie_tematy() {
 }
 
 add_action( 'init', function () {
-	register_post_type( 'rm_zgloszenie', array(
+	register_post_type( 'rmsz_zgloszenie', array(
 		'labels'          => array(
 			'name'          => 'Zgłoszenia',
 			'singular_name' => 'Zgłoszenie',
@@ -36,31 +36,31 @@ add_action( 'init', function () {
 	) );
 } );
 
-add_action( 'admin_post_nopriv_rm_zgloszenie', 'rm_obsluz_zgloszenie' );
-add_action( 'admin_post_rm_zgloszenie', 'rm_obsluz_zgloszenie' );
+add_action( 'admin_post_nopriv_rmsz_zgloszenie', 'rmsz_obsluz_zgloszenie' );
+add_action( 'admin_post_rmsz_zgloszenie', 'rmsz_obsluz_zgloszenie' );
 
-function rm_obsluz_zgloszenie() {
+function rmsz_obsluz_zgloszenie() {
 	$powrot = wp_get_referer() ? wp_get_referer() : home_url( '/' );
 	$powrot = remove_query_arg( 'zgloszenie', $powrot );
 
-	if ( ! isset( $_POST['rm_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['rm_nonce'] ), 'rm_zgloszenie' ) ) {
+	if ( ! isset( $_POST['rmsz_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['rmsz_nonce'] ), 'rmsz_zgloszenie' ) ) {
 		wp_safe_redirect( add_query_arg( 'zgloszenie', 'blad', $powrot ) . '#zgloszenie' );
 		exit;
 	}
 	// Pułapka na boty: pole niewidoczne dla ludzi.
-	if ( ! empty( $_POST['rm_www'] ) ) {
+	if ( ! empty( $_POST['rmsz_www'] ) ) {
 		wp_safe_redirect( add_query_arg( 'zgloszenie', 'ok', $powrot ) . '#zgloszenie' );
 		exit;
 	}
 
-	$imie   = isset( $_POST['rm_imie'] ) ? sanitize_text_field( wp_unslash( $_POST['rm_imie'] ) ) : '';
-	$email  = isset( $_POST['rm_email'] ) ? sanitize_email( wp_unslash( $_POST['rm_email'] ) ) : '';
-	$miasto = isset( $_POST['rm_miasto'] ) ? sanitize_text_field( wp_unslash( $_POST['rm_miasto'] ) ) : '';
-	$temat  = isset( $_POST['rm_temat'] ) ? sanitize_key( $_POST['rm_temat'] ) : 'inne';
-	$tresc  = isset( $_POST['rm_tresc'] ) ? sanitize_textarea_field( wp_unslash( $_POST['rm_tresc'] ) ) : '';
-	$zgoda  = ! empty( $_POST['rm_zgoda'] );
+	$imie   = isset( $_POST['rmsz_imie'] ) ? sanitize_text_field( wp_unslash( $_POST['rmsz_imie'] ) ) : '';
+	$email  = isset( $_POST['rmsz_email'] ) ? sanitize_email( wp_unslash( $_POST['rmsz_email'] ) ) : '';
+	$miasto = isset( $_POST['rmsz_miasto'] ) ? sanitize_text_field( wp_unslash( $_POST['rmsz_miasto'] ) ) : '';
+	$temat  = isset( $_POST['rmsz_temat'] ) ? sanitize_key( $_POST['rmsz_temat'] ) : 'inne';
+	$tresc  = isset( $_POST['rmsz_tresc'] ) ? sanitize_textarea_field( wp_unslash( $_POST['rmsz_tresc'] ) ) : '';
+	$zgoda  = ! empty( $_POST['rmsz_zgoda'] );
 
-	$tematy = rm_zgloszenie_tematy();
+	$tematy = rmsz_zgloszenie_tematy();
 	if ( ! isset( $tematy[ $temat ] ) ) {
 		$temat = 'inne';
 	}
@@ -79,13 +79,13 @@ function rm_obsluz_zgloszenie() {
 	);
 
 	wp_insert_post( array(
-		'post_type'    => 'rm_zgloszenie',
+		'post_type'    => 'rmsz_zgloszenie',
 		'post_status'  => 'private',
 		'post_title'   => $imie . ' – ' . $tematy[ $temat ],
 		'post_content' => $opis,
 	) );
 
-	$do = rm_opt( 'kontakt_email' );
+	$do = rmsz_opt( 'kontakt_email' );
 	if ( ! is_email( $do ) ) {
 		$do = get_option( 'admin_email' );
 	}

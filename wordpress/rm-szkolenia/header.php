@@ -27,7 +27,7 @@
 			wp_nav_menu( array(
 				'theme_location' => 'glowne',
 				'container'      => false,
-				'fallback_cb'    => 'rm_menu_domyslne',
+				'fallback_cb'    => 'rmsz_menu_domyslne',
 				'depth'          => 1,
 			) );
 			?>

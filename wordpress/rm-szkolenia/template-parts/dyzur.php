@@ -17,7 +17,7 @@ $narzedzia = array(
 		</form>
 		<nav class="tools" aria-label="Narzędzia na dyżur">
 			<?php foreach ( $narzedzia as $n ) : ?>
-				<a href="<?php echo esc_url( rm_opt( $n[0] ) ); ?>"><?php echo rm_ikona( $n[1] ); // phpcs:ignore ?><b><?php echo esc_html( $n[2] ); ?></b><span><?php echo esc_html( $n[3] ); ?></span></a>
+				<a href="<?php echo esc_url( rmsz_opt( $n[0] ) ); ?>"><?php echo rmsz_ikona( $n[1] ); // phpcs:ignore ?><b><?php echo esc_html( $n[2] ); ?></b><span><?php echo esc_html( $n[3] ); ?></span></a>
 			<?php endforeach; ?>
 		</nav>
 	</div>

@@ -22,14 +22,14 @@
 			<h2 id="planer-h">Dyżury, szkolenia i zamiany w jednym kalendarzu</h2>
 			<p class="lead">Pracujesz w ZRM, na SOR i jeszcze szkolisz? idPlaner zbiera wszystko w jednym miejscu, każde miejsce pracy w swoim kolorze. Od razu widać, kiedy masz wolne na szkolenie i kto z zespołu może wziąć Twój dyżur.</p>
 			<ul class="lista-cech">
-				<li><?php echo rm_ikona( 'kalendarz' ); // phpcs:ignore ?><span><b>Kilka miejsc pracy, jeden kalendarz.</b> Bez przepisywania grafików.</span></li>
-				<li><?php echo rm_ikona( 'zamiana' ); // phpcs:ignore ?><span><b>Szybkie zamiany dyżurów.</b> Widać, kto ma wolne w danym dniu.</span></li>
-				<li><?php echo rm_ikona( 'kalk' ); // phpcs:ignore ?><span><b>Godziny i nadgodziny same się liczą.</b> Także wymiar etatu.</span></li>
-				<li><?php echo rm_ikona( 'ludzie' ); // phpcs:ignore ?><span><b>Dla kierowników i firm.</b> Automatyczny grafik, urlopy, szybkie wezwanie do pracy.</span></li>
+				<li><?php echo rmsz_ikona( 'kalendarz' ); // phpcs:ignore ?><span><b>Kilka miejsc pracy, jeden kalendarz.</b> Bez przepisywania grafików.</span></li>
+				<li><?php echo rmsz_ikona( 'zamiana' ); // phpcs:ignore ?><span><b>Szybkie zamiany dyżurów.</b> Widać, kto ma wolne w danym dniu.</span></li>
+				<li><?php echo rmsz_ikona( 'kalk' ); // phpcs:ignore ?><span><b>Godziny i nadgodziny same się liczą.</b> Także wymiar etatu.</span></li>
+				<li><?php echo rmsz_ikona( 'ludzie' ); // phpcs:ignore ?><span><b>Dla kierowników i firm.</b> Automatyczny grafik, urlopy, szybkie wezwanie do pracy.</span></li>
 			</ul>
 			<div class="acts">
-				<a class="btn red" href="<?php echo esc_url( rm_opt( 'idp_play_url' ) ); ?>">Pobierz idPlaner</a>
-				<a class="btn" href="<?php echo esc_url( rm_opt( 'idp_firmy_url' ) ); ?>">Dla placówek i firm</a>
+				<a class="btn red" href="<?php echo esc_url( rmsz_opt( 'idp_play_url' ) ); ?>">Pobierz idPlaner</a>
+				<a class="btn" href="<?php echo esc_url( rmsz_opt( 'idp_firmy_url' ) ); ?>">Dla placówek i firm</a>
 			</div>
 			<p class="mala">Bezpłatny dla pracowników. Android w Google Play, wersja na iPhone'a wkrótce.</p>
 		</div>

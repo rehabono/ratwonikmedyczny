@@ -1,10 +1,10 @@
 <?php
 /** Kalkulator: ile można dorobić na szkoleniach. */
 $pola = array(
-	'szkolenia' => array( 'Szkoleń w miesiącu', 1, 20, 1, rm_opt( 'kalk_szkolenia' ), '' ),
-	'osoby'     => array( 'Osób na szkoleniu', 3, 30, 1, rm_opt( 'kalk_osoby' ), '' ),
-	'cena'      => array( 'Cena za osobę', 30, 400, 10, rm_opt( 'kalk_cena' ), ' zł' ),
-	'koszt'     => array( 'Koszty jednego szkolenia', 0, 1000, 10, rm_opt( 'kalk_koszt' ), ' zł' ),
+	'szkolenia' => array( 'Szkoleń w miesiącu', 1, 20, 1, rmsz_opt( 'kalk_szkolenia' ), '' ),
+	'osoby'     => array( 'Osób na szkoleniu', 3, 30, 1, rmsz_opt( 'kalk_osoby' ), '' ),
+	'cena'      => array( 'Cena za osobę', 30, 400, 10, rmsz_opt( 'kalk_cena' ), ' zł' ),
+	'koszt'     => array( 'Koszty jednego szkolenia', 0, 1000, 10, rmsz_opt( 'kalk_koszt' ), ' zł' ),
 );
 ?>
 <section class="zarobek" id="zarobek" aria-labelledby="zarobek-h">
@@ -24,7 +24,7 @@ $pola = array(
 				<?php endforeach; ?>
 				<div class="suwak stawka">
 					<label for="k-stawka">Twoja stawka za godzinę dyżuru</label>
-					<span class="pole-zl"><input type="number" id="k-stawka" data-kalk="stawka" min="1" max="500" step="1" value="<?php echo (int) rm_opt( 'kalk_stawka_dyzur' ); ?>" inputmode="numeric"> zł</span>
+					<span class="pole-zl"><input type="number" id="k-stawka" data-kalk="stawka" min="1" max="500" step="1" value="<?php echo (int) rmsz_opt( 'kalk_stawka_dyzur' ); ?>" inputmode="numeric"> zł</span>
 				</div>
 			</div>
 			<div class="wynik" aria-live="polite">
